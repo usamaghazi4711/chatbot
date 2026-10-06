@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nimbus Notes — Your thoughts, in the cloud</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 100% - 32px); margin-inline: auto; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #334155;
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; font-size: 1.25rem; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 24px; list-style: none; }
+    nav ul a { color: var(--muted); transition: color .2s; }
+    nav ul a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 999px;
+      font-weight: 600; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0f172a; box-shadow: 0 8px 24px rgba(56, 189, 248, .3);
+    }
+    .btn-ghost { border: 1px solid #475569; }
+
+    /* Hero */
+    .hero { padding: 96px 0 80px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 4px 14px; border-radius: 999px;
+      background: var(--surface); color: var(--accent); font-size: .85rem; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 20px; }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 600px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .section-title { text-align: center; font-size: 2rem; margin-bottom: 12px; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 48px; }
+
+    /* Features */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); padding: 28px; border-radius: var(--radius);
+      border: 1px solid #334155; transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: var(--muted); }
+
+    /* Pricing */
+    .price { font-size: 2.5rem; font-weight: 800; margin: 12px 0; }
+    .price small { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .card ul { list-style: none; margin: 16px 0 24px; color: var(--muted); }
+    .card li { padding: 4px 0; }
+    .card li::before { content: "✓ "; color: var(--accent); }
+    .featured { border-color: var(--accent-2); position: relative; }
+    .featured::after {
+      content: "Popular"; position: absolute; top: -12px; right: 20px;
+      background: var(--accent-2); color: #0f172a; font-size: .75rem; font-weight: 700;
+      padding: 2px 10px; border-radius: 999px;
+    }
+
+    /* Signup */
+    .signup { background: var(--surface); border-radius: var(--radius); padding: 48px 24px; text-align: center; }
+    .signup form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .signup input {
+      padding: 12px 18px; border-radius: 999px; border: 1px solid #475569;
+      background: var(--bg); color: var(--text); min-width: 260px; font-size: 1rem;
+    }
+    .signup input:focus { outline: 2px solid var(--accent); }
+    .signup button { border: 0; cursor: pointer; font-size: 1rem; }
+    #msg { margin-top: 16px; color: var(--accent); min-height: 1.5em; }
+
+    footer { padding: 32px 0; text-align: center; color: var(--muted); border-top: 1px solid #334155; }
+
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">☁️ Nimbus<span>Notes</span></a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#signup">Sign up</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="badge">✨ New: AI-powered summaries</span>
+      <h1>Capture every idea.<br /><span class="grad">Find it in a second.</span></h1>
+      <p>Nimbus Notes is the lightweight note-taking app that syncs across all your devices and keeps your thoughts organized automatically.</p>
+      <div class="cta">
+        <a href="#signup" class="btn btn-primary">Get started free</a>
+        <a href="#features" class="btn btn-ghost">See features</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Why people love Nimbus</h2>
+      <p class="section-sub">Everything you need, nothing you don't.</p>
+      <div class="grid">
+        <div class="card"><div class="icon">⚡</div><h3>Lightning fast</h3><p>Opens instantly and searches thousands of notes in milliseconds.</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>Sync everywhere</h3><p>Phone, tablet, laptop — your notes are always up to date.</p></div>
+        <div class="card"><div class="icon">🔒</div><h3>Private by design</h3><p>End-to-end encryption keeps your notes for your eyes only.</p></div>
+        <div class="card"><div class="icon">🏷️</div><h3>Smart tags</h3><p>Notes organize themselves with automatic tagging.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Simple pricing</h2>
+      <p class="section-sub">Start free. Upgrade when you're ready.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Free</h3>
+          <div class="price">$0 <small>/month</small></div>
+          <ul><li>Up to 100 notes</li><li>2 devices</li><li>Basic search</li></ul>
+          <a href="#signup" class="btn btn-ghost">Choose Free</a>
+        </div>
+        <div class="card featured">
+          <h3>Pro</h3>
+          <div class="price">$6 <small>/month</small></div>
+          <ul><li>Unlimited notes</li><li>Unlimited devices</li><li>AI summaries</li></ul>
+          <a href="#signup" class="btn btn-primary">Choose Pro</a>
+        </div>
+        <div class="card">
+          <h3>Team</h3>
+          <div class="price">$12 <small>/user/mo</small></div>
+          <ul><li>Everything in Pro</li><li>Shared notebooks</li><li>Admin controls</li></ul>
+          <a href="#signup" class="btn btn-ghost">Choose Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="signup">
+    <div class="container">
+      <div class="signup">
+        <h2 class="section-title">Join the waitlist</h2>
+        <p class="section-sub" style="margin-bottom:0">Be the first to try Nimbus Notes 2.0.</p>
+        <form id="signup-form">
+          <input type="email" id="email" placeholder="you@example.com" required />
+          <button type="submit" class="btn btn-primary">Notify me</button>
+        </form>
+        <p id="msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Nimbus Notes. Made with ☕ and curiosity.</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("signup-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("email");
+      document.getElementById("msg").textContent = "🎉 Thanks! We'll email " + email.value + " soon.";
+      email.value = "";
+    });
+  </script>
+</body>
+</html>
